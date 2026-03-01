@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroLink — Dashboard</title>
+    <meta name="description"
+        content="Panel de control AgroLink. Gestiona tus campos con inteligencia artificial y datos en tiempo real.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- SIDEBAR OVERLAY (mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-brand">
+                    <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+                    AgroLink
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">Principal</div>
+                <a class="sidebar-link active" data-module="overview">
+                    <i class="fa-solid fa-grid-2"></i> Dashboard
+                </a>
+                <a class="sidebar-link" data-module="fields">
+                    <i class="fa-solid fa-border-all"></i> Mis Campos
+                </a>
+
+                <div class="sidebar-section-label">Monitoreo</div>
+                <a class="sidebar-link" data-module="drone-mapping">
+                    <i class="fa-solid fa-map-location-dot"></i> Mapeo con Drones
+                </a>
+                <a class="sidebar-link" data-module="weather">
+                    <i class="fa-solid fa-cloud-bolt"></i> Clima
+                    <span class="link-badge">3</span>
+                </a>
+                <a class="sidebar-link" data-module="pests">
+                    <i class="fa-solid fa-bug"></i> Plagas
+                </a>
+                <a class="sidebar-link" data-module="sensors">
+                    <i class="fa-solid fa-satellite-dish"></i> Sensores IoT
+                </a>
+
+                <div class="sidebar-section-label">Análisis</div>
+                <a class="sidebar-link" data-module="planting">
+                    <i class="fa-regular fa-calendar-check"></i> Fecha de Siembra
+                </a>
+                <a class="sidebar-link" data-module="crops">
+                    <i class="fa-solid fa-seedling"></i> Mejor Cultivo
+                </a>
+                <a class="sidebar-link" data-module="yield">
+                    <i class="fa-solid fa-chart-line"></i> Rendimiento
+                </a>
+                <a class="sidebar-link" data-module="productivity">
+                    <i class="fa-solid fa-layer-group"></i> Productividad
+                </a>
+
+                <div class="sidebar-section-label">Operaciones</div>
+                <a class="sidebar-link" data-module="fumigation">
+                    <i class="fa-solid fa-spray-can-sparkles"></i> Fumigación
+                </a>
+                <a class="sidebar-link" data-module="variability">
+                    <i class="fa-solid fa-chart-pie"></i> Variabilidad
+                </a>
+                <a class="sidebar-link" data-module="soil">
+                    <i class="fa-solid fa-flask"></i> Análisis de Suelo
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">FM</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name">Franco Martínez</div>
+                        <div class="sidebar-user-role">Plan Avanzado</div>
+                    </div>
+                    <a href="index.html" class="sidebar-logout" title="Cerrar sesión">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <div class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="topbar-toggle" id="topbarToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+                        <div class="topbar-breadcrumb" id="topbarBreadcrumb">AgroLink / Principal</div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Buscar módulo...">
+                    </div>
+                    <button class="topbar-icon-btn" title="Notificaciones">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notif-dot"></span>
+                    </button>
+                    <button class="topbar-icon-btn" title="Configuración">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="dash-content">
+
+                <!-- ===================== MODULE: OVERVIEW ===================== -->
+                <div class="module-panel active" id="module-overview">
+                    <div class="module-toolbar">
+                        <h2>Resumen General</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-download"></i> Exportar</button>
+                            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-plus"></i> Agregar
+                                campo</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <div class="stat-value">1,160</div>
+                            <div class="stat-label">Hectáreas totales</div>
+                            <div class="stat-change up"><i class="fa-solid fa-arrow-up"></i> +120 ha</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-satellite-dish"></i></div>
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Sensores activos</div>
+                            <div class="stat-change up"><i class="fa-solid fa-arrow-up"></i> 87% online</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="stat-value">4,280</div>
+                            <div class="stat-label">Toneladas estimadas</div>
+                            <div class="stat-change up"><i class="fa-solid fa-arrow-up"></i> +8.5%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Alertas activas</div>
+                            <div class="stat-change down"><i class="fa-solid fa-arrow-up"></i> Atención</div>
+                        </div>
+                    </div>
+
+                    <!-- Map + Weather -->
+                    <div class="dash-grid dash-grid-3" style="margin-bottom:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-map" style="margin-right:8px;color:var(--green-primary);"></i>
+                                    Mapa de Campos</h3>
+                                <div class="card-actions">
+                                    <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                            <div class="dash-card-body no-padding">
+                                <div class="map-container" id="overviewMap"></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-cloud-sun"
+                                        style="margin-right:8px;color:var(--status-info);"></i> Clima Actual</h3>
+                            </div>
+                            <div class="weather-current">
+                                <div class="weather-temp">
+                                    <div class="temp-value">28°</div>
+                                    <div class="temp-condition">Parcialmente nublado</div>
+                                </div>
+                                <div class="weather-details">
+                                    <div class="weather-detail"><i class="fa-solid fa-droplet"></i> 65% Humedad</div>
+                                    <div class="weather-detail"><i class="fa-solid fa-wind"></i> 18 km/h SE</div>
+                                    <div class="weather-detail"><i class="fa-solid fa-gauge"></i> 1012 hPa</div>
+                                    <div class="weather-detail"><i class="fa-solid fa-sun"></i> UV: 7</div>
+                                </div>
+                            </div>
+                            <div class="weather-forecast" id="overviewForecast"></div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts + Yield Chart -->
+                    <div class="dash-grid dash-grid-2">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-bell"
+                                        style="margin-right:8px;color:var(--status-warning);"></i> Alertas Recientes
+                                </h3>
+                            </div>
+                            <div class="alert-list" id="overviewAlerts"></div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-chart-area"
+                                        style="margin-right:8px;color:var(--green-primary);"></i> Rendimiento por
+                                    Campaña</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container">
+                                    <canvas id="overviewYieldChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: FIELDS ===================== -->
+                <div class="module-panel" id="module-fields">
+                    <div class="module-toolbar">
+                        <h2>Gestión de Campos</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-file-import"></i> Importar
+                                GeoJSON</button>
+                            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-plus"></i> Nuevo campo</button>
+                        </div>
+                    </div>
+                    <div class="field-list" id="fieldList"></div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3><i class="fa-solid fa-map" style="margin-right:8px;color:var(--green-primary);"></i>
+                                Vista General</h3>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <div class="map-container map-lg" id="fieldsMap"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: DRONE MAPPING ===================== -->
+                <div class="module-panel" id="module-drone-mapping">
+                    <div class="module-toolbar">
+                        <h2>Mapeo con Drones</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-upload"></i> Subir vuelo</button>
+                            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-plane"></i> Programar
+                                vuelo</button>
+                        </div>
+                    </div>
+                    <div class="module-tabs">
+                        <div class="module-tab active">NDVI</div>
+                        <div class="module-tab">Vigor</div>
+                        <div class="module-tab">Humedad</div>
+                        <div class="module-tab">RGB</div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3><i class="fa-solid fa-satellite"
+                                    style="margin-right:8px;color:var(--green-primary);"></i> Mapa NDVI — Lote Norte
+                            </h3>
+                            <div class="card-actions">
+                                <span class="badge badge-success"><i class="fa-solid fa-circle"
+                                        style="font-size:6px;"></i> Último vuelo: 25 Feb 2026</span>
+                            </div>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <div class="map-container map-lg" id="droneMap"></div>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#d32f2f;"></div> Estrés severo
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#ff9800;"></div> Estrés moderado
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#ffeb3b;"></div> Normal
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#8bc34a;"></div> Buen vigor
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#2e7d32;"></div> Excelente
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-grid dash-grid-2" style="margin-top:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Resumen del Vuelo</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="list-item" style="padding-left:0;">
+                                    <div class="list-item-icon"
+                                        style="background:var(--green-50);color:var(--green-primary);"><i
+                                            class="fa-solid fa-expand"></i></div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">Área cubierta</div>
+                                        <div class="list-item-subtitle">320 hectáreas</div>
+                                    </div>
+                                </div>
+                                <div class="list-item" style="padding-left:0;">
+                                    <div class="list-item-icon"
+                                        style="background:rgba(33,150,243,0.1);color:var(--status-info);"><i
+                                            class="fa-solid fa-camera"></i></div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">Imágenes capturadas</div>
+                                        <div class="list-item-subtitle">1,847 fotografías multiespectrales</div>
+                                    </div>
+                                </div>
+                                <div class="list-item" style="padding-left:0;">
+                                    <div class="list-item-icon"
+                                        style="background:rgba(255,152,0,0.1);color:var(--status-warning);"><i
+                                            class="fa-solid fa-clock"></i></div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">Duración del vuelo</div>
+                                        <div class="list-item-subtitle">45 minutos</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Distribución NDVI</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container chart-sm">
+                                    <canvas id="ndviChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: WEATHER ===================== -->
+                <div class="module-panel" id="module-weather">
+                    <div class="module-toolbar">
+                        <h2>Clima y Tormentas</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-location-dot"></i> Cambiar
+                                ubicación</button>
+                        </div>
+                    </div>
+                    <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-temperature-high"></i></div>
+                            <div class="stat-value">28°C</div>
+                            <div class="stat-label">Temperatura</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="stat-value">65%</div>
+                            <div class="stat-label">Humedad</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-wind"></i></div>
+                            <div class="stat-value">18 km/h</div>
+                            <div class="stat-label">Viento SE</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon red"><i class="fa-solid fa-cloud-rain"></i></div>
+                            <div class="stat-value">75%</div>
+                            <div class="stat-label">Prob. lluvia</div>
+                        </div>
+                    </div>
+                    <div class="dash-grid dash-grid-3" style="margin-top:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-chart-area"
+                                        style="margin-right:8px;color:var(--status-info);"></i> Pronóstico 7 días</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container">
+                                    <canvas id="weatherChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="weather-forecast" id="weatherForecast7"></div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-triangle-exclamation"
+                                        style="margin-right:8px;color:var(--status-warning);"></i> Alertas</h3>
+                            </div>
+                            <div class="alert-list" id="weatherAlerts"></div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3><i class="fa-solid fa-map" style="margin-right:8px;color:var(--status-info);"></i> Radar
+                                Meteorológico</h3>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <div class="map-container" id="weatherMap"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: PESTS ===================== -->
+                <div class="module-panel" id="module-pests">
+                    <div class="module-toolbar">
+                        <h2>Detección de Plagas y Enfermedades</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-camera"></i> Subir
+                                imágenes</button>
+                            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Nuevo
+                                escaneo</button>
+                        </div>
+                    </div>
+                    <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="stat-card">
+                            <div class="stat-icon red"><i class="fa-solid fa-bug"></i></div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Zonas afectadas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="stat-value">75 ha</div>
+                            <div class="stat-label">Área comprometida</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="stat-value">85%</div>
+                            <div class="stat-label">Área protegida</div>
+                        </div>
+                    </div>
+                    <div class="dash-grid dash-grid-3" style="margin-top:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-map" style="margin-right:8px;color:var(--status-danger);"></i>
+                                    Mapa de Calor — Zonas Afectadas</h3>
+                            </div>
+                            <div class="dash-card-body no-padding">
+                                <div class="map-container" id="pestsMap"></div>
+                            </div>
+                            <div class="map-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#d32f2f;"></div> Riesgo alto
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#ff9800;"></div> Riesgo medio
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:#4caf50;"></div> Riesgo bajo
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Zonas Críticas</h3>
+                            </div>
+                            <div class="dash-card-body no-padding" id="pestZonesList"></div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3>Escaneos Recientes</h3>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Campo</th>
+                                        <th>Método</th>
+                                        <th>Hallazgos</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pestScansTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: SENSORS ===================== -->
+                <div class="module-panel" id="module-sensors">
+                    <div class="module-toolbar">
+                        <h2>Sensores IoT y GPS</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-plus"></i> Conectar
+                                sensor</button>
+                        </div>
+                    </div>
+                    <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-wifi"></i></div>
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Sensores online</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon red"><i class="fa-solid fa-wifi"></i></div>
+                            <div class="stat-value">1</div>
+                            <div class="stat-label">Sensores offline</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="stat-value">42%</div>
+                            <div class="stat-label">Humedad prom.</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-temperature-half"></i></div>
+                            <div class="stat-value">22.5°C</div>
+                            <div class="stat-label">Temp. suelo</div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3>Sensores Conectados</h3>
+                        </div>
+                        <div class="sensor-grid" id="sensorGrid"></div>
+                    </div>
+                    <div class="dash-grid dash-grid-2" style="margin-top:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-droplet"
+                                        style="margin-right:8px;color:var(--status-info);"></i> Humedad del Suelo (24h)
+                                </h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container"><canvas id="sensorMoistureChart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-temperature-half"
+                                        style="margin-right:8px;color:var(--status-warning);"></i> Temperatura del Suelo
+                                    (24h)</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container"><canvas id="sensorTempChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: PLANTING ===================== -->
+                <div class="module-panel" id="module-planting">
+                    <div class="module-toolbar">
+                        <h2>Recomendación de Fecha de Siembra</h2>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3>Fechas Óptimas por Cultivo</h3>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cultivo</th>
+                                        <th>Fecha Óptima</th>
+                                        <th>Ventana</th>
+                                        <th>Confianza</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="plantingTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="dash-grid dash-grid-2" style="margin-top:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-calendar"
+                                        style="margin-right:8px;color:var(--green-primary);"></i> Ventanas de Siembra
+                                </h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container"><canvas id="plantingChart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Factores Considerados</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="list-item" style="padding-left:0;">
+                                    <div class="list-item-icon"
+                                        style="background:var(--green-50);color:var(--green-primary);"><i
+                                            class="fa-solid fa-cloud-sun"></i></div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">Datos climáticos</div>
+                                        <div class="list-item-subtitle">Temperatura, precipitaciones, heladas</div>
+                                    </div>
+                                </div>
+                                <div class="list-item" style="padding-left:0;">
+                                    <div class="list-item-icon"
+                                        style="background:rgba(109,76,65,0.1);color:var(--brown-primary);"><i
+                                            class="fa-solid fa-mountain"></i></div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">Tipo de suelo</div>
+                                        <div class="list-item-subtitle">Franco-arcilloso, profundidad napa</div>
+                                    </div>
+                                </div>
+                                <div class="list-item" style="padding-left:0;">
+                                    <div class="list-item-icon"
+                                        style="background:rgba(33,150,243,0.1);color:var(--status-info);"><i
+                                            class="fa-solid fa-location-dot"></i></div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">Ubicación GPS</div>
+                                        <div class="list-item-subtitle">Lat: -31.4, Lon: -62.1</div>
+                                    </div>
+                                </div>
+                                <div class="list-item" style="padding-left:0;">
+                                    <div class="list-item-icon"
+                                        style="background:rgba(255,152,0,0.1);color:var(--status-warning);"><i
+                                            class="fa-solid fa-clock-rotate-left"></i></div>
+                                    <div class="list-item-content">
+                                        <div class="list-item-title">Historial</div>
+                                        <div class="list-item-subtitle">7 años de datos de rendimiento</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: CROPS ===================== -->
+                <div class="module-panel" id="module-crops">
+                    <div class="module-toolbar">
+                        <h2>Mejor Cultivo por Zona</h2>
+                    </div>
+                    <div class="dash-grid dash-grid-3">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-trophy" style="margin-right:8px;color:#FFD700;"></i> Ranking
+                                    de Cultivos Recomendados</h3>
+                            </div>
+                            <div class="dash-card-body no-padding" id="cropRanking"></div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Rentabilidad Esperada</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container"><canvas id="cropProfitChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3><i class="fa-solid fa-map" style="margin-right:8px;color:var(--green-primary);"></i>
+                                Mapa de Aptitud de Cultivos</h3>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <div class="map-container" id="cropsMap"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: YIELD ===================== -->
+                <div class="module-panel" id="module-yield">
+                    <div class="module-toolbar">
+                        <h2>Análisis de Rendimiento</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-download"></i> Exportar
+                                datos</button>
+                        </div>
+                    </div>
+                    <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <div class="stat-value">3.8 tn/ha</div>
+                            <div class="stat-label">Soja estimada</div>
+                            <div class="stat-change up"><i class="fa-solid fa-arrow-up"></i> +8.6% vs hist.</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <div class="stat-value">9.2 tn/ha</div>
+                            <div class="stat-label">Maíz estimado</div>
+                            <div class="stat-change up"><i class="fa-solid fa-arrow-up"></i> +5.7% vs hist.</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <div class="stat-value">4.1 tn/ha</div>
+                            <div class="stat-label">Trigo estimado</div>
+                            <div class="stat-change up"><i class="fa-solid fa-arrow-up"></i> +5.1% vs hist.</div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3><i class="fa-solid fa-chart-line"
+                                    style="margin-right:8px;color:var(--green-primary);"></i> Rendimiento Histórico
+                                Comparativo</h3>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="chart-container chart-lg"><canvas id="yieldHistoryChart"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="dash-grid dash-grid-2" style="margin-top:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Estimado vs. Histórico</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container"><canvas id="yieldCompareChart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Rendimiento por Lote</h3>
+                            </div>
+                            <div class="dash-card-body no-padding">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Lote</th>
+                                            <th>Cultivo</th>
+                                            <th>Estimado</th>
+                                            <th>Tendencia</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Lote Norte</td>
+                                            <td>Soja</td>
+                                            <td><strong>3.8 tn/ha</strong></td>
+                                            <td><span class="badge badge-success"><i class="fa-solid fa-arrow-up"></i>
+                                                    +8.6%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lote Sur</td>
+                                            <td>Maíz</td>
+                                            <td><strong>9.2 tn/ha</strong></td>
+                                            <td><span class="badge badge-success"><i class="fa-solid fa-arrow-up"></i>
+                                                    +5.7%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Los Alamos</td>
+                                            <td>Trigo</td>
+                                            <td><strong>4.1 tn/ha</strong></td>
+                                            <td><span class="badge badge-success"><i class="fa-solid fa-arrow-up"></i>
+                                                    +5.1%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>El Porvenir</td>
+                                            <td>Girasol</td>
+                                            <td><strong>2.4 tn/ha</strong></td>
+                                            <td><span class="badge badge-warning"><i class="fa-solid fa-minus"></i>
+                                                    -1.2%</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: PRODUCTIVITY ===================== -->
+                <div class="module-panel" id="module-productivity">
+                    <div class="module-toolbar">
+                        <h2>Mapa de Productividad</h2>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h3><i class="fa-solid fa-layer-group"
+                                    style="margin-right:8px;color:var(--green-primary);"></i> Mapa de Productividad —
+                                Lote Norte</h3>
+                            <div class="card-actions">
+                                <select
+                                    style="padding:6px 12px;border:1px solid var(--border-light);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;">
+                                    <option>Lote Norte</option>
+                                    <option>Lote Sur</option>
+                                    <option>Los Alamos</option>
+                                    <option>El Porvenir</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <div class="map-container map-lg" id="productivityMap"></div>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#2e7d32;"></div> Alta productividad
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#ffeb3b;"></div> Media productividad
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#d32f2f;"></div> Baja productividad
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-grid dash-grid-2" style="margin-top:var(--space-6);">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Distribución de Productividad</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container"><canvas id="productivityDistChart"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Detalle por Zona</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="nutrient-bar">
+                                    <div class="nutrient-header"><span class="nutrient-name">Alta
+                                            productividad</span><span class="nutrient-value"
+                                            style="color:var(--green-primary);">35%</span></div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill green" style="width:35%;"></div>
+                                    </div>
+                                </div>
+                                <div class="nutrient-bar">
+                                    <div class="nutrient-header"><span class="nutrient-name">Media
+                                            productividad</span><span class="nutrient-value"
+                                            style="color:var(--status-warning);">43%</span></div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill yellow" style="width:43%;"></div>
+                                    </div>
+                                </div>
+                                <div class="nutrient-bar">
+                                    <div class="nutrient-header"><span class="nutrient-name">Baja
+                                            productividad</span><span class="nutrient-value"
+                                            style="color:var(--status-danger);">22%</span></div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill red" style="width:22%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: FUMIGATION ===================== -->
+                <div class="module-panel" id="module-fumigation">
+                    <div class="module-toolbar">
+                        <h2>Zonas de Fumigación con Drones</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-route"></i> Generar
+                                ruta</button>
+                        </div>
+                    </div>
+                    <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                            <div class="stat-value">75 ha</div>
+                            <div class="stat-label">Área a fumigar</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-route"></i></div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Rutas optimizadas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                            <div class="stat-value">4.5 hrs</div>
+                            <div class="stat-label">Tiempo estimado</div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3><i class="fa-solid fa-map" style="margin-right:8px;color:var(--green-primary);"></i>
+                                Mapa de Fumigación — Rutas</h3>
+                        </div>
+                        <div class="dash-card-body no-padding">
+                            <div class="map-container map-lg" id="fumigationMap"></div>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#d32f2f;"></div> Zona prioridad alta
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background:#ff9800;"></div> Zona prioridad media
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color"
+                                    style="background:var(--status-info);border:2px dashed var(--status-info);background:transparent;">
+                                </div> Ruta del drone
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: VARIABILITY ===================== -->
+                <div class="module-panel" id="module-variability">
+                    <div class="module-toolbar">
+                        <h2>Tasas de Variabilidad</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-download"></i> Exportar
+                                prescripción</button>
+                            <button class="btn btn-sm btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                                Generar mapa</button>
+                        </div>
+                    </div>
+                    <div class="module-tabs">
+                        <div class="module-tab active">Fertilización</div>
+                        <div class="module-tab">Siembra</div>
+                    </div>
+                    <div class="dash-grid dash-grid-3">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-map" style="margin-right:8px;color:var(--green-primary);"></i>
+                                    Mapa de Prescripción</h3>
+                            </div>
+                            <div class="dash-card-body no-padding">
+                                <div class="map-container" id="variabilityMap"></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Recomendaciones por Zona</h3>
+                            </div>
+                            <div class="dash-card-body no-padding">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Zona</th>
+                                            <th>Área</th>
+                                            <th>N</th>
+                                            <th>P</th>
+                                            <th>K</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="variabilityTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3>Distribución de Insumos por Zona</h3>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="chart-container"><canvas id="variabilityChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================== MODULE: SOIL ===================== -->
+                <div class="module-panel" id="module-soil">
+                    <div class="module-toolbar">
+                        <h2>Análisis de Suelo</h2>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost"><i class="fa-solid fa-upload"></i> Subir
+                                resultados</button>
+                        </div>
+                    </div>
+                    <div class="dash-grid dash-grid-2">
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3><i class="fa-solid fa-flask"
+                                        style="margin-right:8px;color:var(--brown-primary);"></i> Niveles de Nutrientes
+                                </h3>
+                                <span class="badge badge-info">Lote Norte — Feb 2026</span>
+                            </div>
+                            <div class="dash-card-body" id="soilNutrients"></div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-card-header">
+                                <h3>Distribución de Nutrientes</h3>
+                            </div>
+                            <div class="dash-card-body">
+                                <div class="chart-container"><canvas id="soilRadarChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top:var(--space-6);">
+                        <div class="dash-card-header">
+                            <h3>Recomendaciones</h3>
+                        </div>
+                        <div class="dash-card-body">
+                            <div class="alert-list">
+                                <div class="alert-item">
+                                    <div class="alert-dot warning"></div>
+                                    <div class="alert-text">
+                                        <div class="alert-title">Fósforo bajo — Aplicar superfosfato</div>
+                                        <div class="alert-desc">Nivel actual: 18 ppm. Óptimo: 20-40 ppm. Aplicar 80
+                                            kg/ha de superfosfato triple.</div>
+                                    </div>
+                                </div>
+                                <div class="alert-item">
+                                    <div class="alert-dot warning"></div>
+                                    <div class="alert-text">
+                                        <div class="alert-title">Azufre bajo — Aplicar sulfato de calcio</div>
+                                        <div class="alert-desc">Nivel actual: 8 ppm. Óptimo: 10-15 ppm. Aplicar 120
+                                            kg/ha de yeso agrícola.</div>
+                                    </div>
+                                </div>
+                                <div class="alert-item">
+                                    <div class="alert-dot success"></div>
+                                    <div class="alert-text">
+                                        <div class="alert-title">pH óptimo — Sin ajustes necesarios</div>
+                                        <div class="alert-desc">pH actual: 6.2. Rango ideal para la mayoría de los
+                                            cultivos.</div>
+                                    </div>
+                                </div>
+                                <div class="alert-item">
+                                    <div class="alert-dot success"></div>
+                                    <div class="alert-text">
+                                        <div class="alert-title">Materia orgánica adecuada</div>
+                                        <div class="alert-desc">Nivel actual: 3.1%. Mantener rotación con cultivos de
+                                            cobertura.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /dash-content -->
+        </div><!-- /main-content -->
+    </div><!-- /dashboard-layout -->
+
+    <!-- Scripts -->
+    <script src="js/data/mockData.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

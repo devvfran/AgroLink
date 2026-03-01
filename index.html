@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroLink — Agricultura inteligente impulsada por datos</title>
+    <meta name="description"
+        content="Plataforma SaaS de agricultura inteligente. Conecta datos del campo, drones, sensores y análisis predictivo para maximizar la productividad agrícola.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="landing-nav" id="landingNav">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">
+                <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+                AgroLink
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-link">Soluciones</a>
+                <a href="#benefits" class="nav-link">Beneficios</a>
+                <a href="#preview" class="nav-link">Plataforma</a>
+                <a href="#pricing" class="nav-link">Planes</a>
+            </div>
+            <div class="nav-actions">
+                <a href="auth.html" class="nav-btn-login">Iniciar sesión</a>
+                <a href="auth.html#register" class="nav-btn-register">Comenzar gratis <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features" class="mobile-link">Soluciones</a>
+        <a href="#benefits" class="mobile-link">Beneficios</a>
+        <a href="#preview" class="mobile-link">Plataforma</a>
+        <a href="#pricing" class="mobile-link">Planes</a>
+        <a href="auth.html" class="btn btn-primary btn-lg" style="margin-top:20px;">Iniciar sesión</a>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-circle"></i>
+                Plataforma AgTech líder en Argentina
+            </div>
+            <h1>Agricultura inteligente <br>impulsada por <span class="highlight">datos</span></h1>
+            <p class="hero-description">Conecta tu campo con drones, sensores IoT y análisis predictivo. Maximiza tu
+                productividad con decisiones basadas en información real.</p>
+            <div class="hero-cta">
+                <a href="auth.html#register" class="btn btn-primary">Comenzar ahora <i
+                        class="fa-solid fa-arrow-right"></i></a>
+                <a href="#preview" class="btn btn-outline">Ver plataforma <i class="fa-solid fa-play"></i></a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="number">2.5M+</div>
+                    <div class="label">Hectáreas monitoreadas</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">1,200+</div>
+                    <div class="label">Productores activos</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">+23%</div>
+                    <div class="label">Rendimiento promedio</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FEATURES -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label"><i class="fa-solid fa-cube"></i> Soluciones</div>
+                <h2 class="section-title">Todo lo que tu campo necesita</h2>
+                <p class="section-subtitle">11 módulos integrados para gestionar cada aspecto de tu producción agrícola
+                    con tecnología de precisión.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3>Mapeo con Drones</h3>
+                    <p>Visualiza tu campo en alta resolución con mapas NDVI, vigor del cultivo y zonas productivas
+                        generados por drones.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon"><i class="fa-solid fa-bug"></i></div>
+                    <h3>Detección de Plagas</h3>
+                    <p>Identifica zonas críticas con mapas de calor y recibe recomendaciones de acción inmediata basadas
+                        en análisis de imágenes.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-3">
+                    <div class="feature-icon"><i class="fa-solid fa-cloud-bolt"></i></div>
+                    <h3>Clima en Tiempo Real</h3>
+                    <p>Pronósticos precisos, radar meteorológico y alertas automáticas de tormentas, heladas y sequías.
+                    </p>
+                </div>
+                <div class="feature-card reveal reveal-delay-4">
+                    <div class="feature-icon"><i class="fa-regular fa-calendar-check"></i></div>
+                    <h3>Fecha de Siembra</h3>
+                    <p>Recomendaciones óptimas de siembra basadas en datos históricos, clima y tipo de suelo de tu zona.
+                    </p>
+                </div>
+                <div class="feature-card reveal reveal-delay-5">
+                    <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Mejor Cultivo por Zona</h3>
+                    <p>Ranking de cultivos recomendados con nivel de rentabilidad esperado según tu ubicación y suelo.
+                    </p>
+                </div>
+                <div class="feature-card reveal reveal-delay-6">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Análisis de Rendimiento</h3>
+                    <p>Gráficos comparativos de rendimiento estimado vs. histórico para cada campaña y lote.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Mapa de Productividad</h3>
+                    <p>Mapas de calor interactivos con zonas de alta, media y baja productividad para cada lote.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                    <h3>Fumigación con Drones</h3>
+                    <p>Marca zonas, calcula superficies y genera rutas optimizadas de fumigación automatizada.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-3">
+                    <div class="feature-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+                    <h3>Sensores IoT y GPS</h3>
+                    <p>Datos en tiempo real de humedad, suelo, clima y posición GPS de tu maquinaria en un solo lugar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits-section" id="benefits">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefits-visual reveal">
+                    <div
+                        style="width:100%;height:100%;background:linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #4CAF50 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:40px;">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:360px;">
+                            <div
+                                style="background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.1);">
+                                <div style="font-size:28px;font-weight:900;color:#fff;">3.8</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,0.6);">tn/ha Soja</div>
+                            </div>
+                            <div
+                                style="background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.1);">
+                                <div style="font-size:28px;font-weight:900;color:#fff;">9.2</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,0.6);">tn/ha Maíz</div>
+                            </div>
+                            <div
+                                style="background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.1);">
+                                <div style="font-size:28px;font-weight:900;color:#fff;">7</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,0.6);">Sensores activos</div>
+                            </div>
+                            <div
+                                style="background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border-radius:12px;padding:20px;border:1px solid rgba(255,255,255,0.1);">
+                                <div style="font-size:28px;font-weight:900;color:#fff;">28°</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,0.6);">Temperatura actual</div>
+                            </div>
+                        </div>
+                        <div
+                            style="background:rgba(255,255,255,0.08);border-radius:12px;padding:16px 24px;border:1px solid rgba(255,255,255,0.1);width:100%;max-width:360px;">
+                            <div
+                                style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">
+                                Alerta</div>
+                            <div style="font-size:13px;color:#FFD54F;font-weight:600;"><i
+                                    class="fa-solid fa-triangle-exclamation" style="margin-right:6px;"></i> Tormenta
+                                severa en 48hs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="benefits-content">
+                    <div class="section-label reveal"><i class="fa-solid fa-rocket"></i> Beneficios</div>
+                    <h2 class="section-title reveal">Decisiones más inteligentes, mejores resultados</h2>
+                    <p class="section-subtitle reveal" style="margin-bottom:40px;">AgroLink transforma datos complejos
+                        del campo en información simple y accionable.</p>
+                    <div class="benefit-item reveal reveal-delay-1">
+                        <div class="benefit-number">1</div>
+                        <div>
+                            <h4>Reduce costos hasta un 30%</h4>
+                            <p>Optimiza la aplicación de insumos con mapas de prescripción variable y análisis de suelo
+                                inteligente.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item reveal reveal-delay-2">
+                        <div class="benefit-number">2</div>
+                        <div>
+                            <h4>Aumenta rendimientos +23%</h4>
+                            <p>Toma decisiones de siembra y manejo basadas en datos reales de tu zona y lote específico.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="benefit-item reveal reveal-delay-3">
+                        <div class="benefit-number">3</div>
+                        <div>
+                            <h4>Prevé riesgos antes de que ocurran</h4>
+                            <p>Alertas automáticas de tormentas, heladas, plagas y estrés hídrico en tiempo real.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item reveal reveal-delay-4">
+                        <div class="benefit-number">4</div>
+                        <div>
+                            <h4>Todo tu campo en un solo lugar</h4>
+                            <p>Sensores, drones, clima, maquinaria y análisis unificados en un dashboard profesional.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD PREVIEW -->
+    <section class="preview-section" id="preview">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label"><i class="fa-solid fa-display"></i> Plataforma</div>
+                <h2 class="section-title">Un dashboard que lo controla todo</h2>
+                <p class="section-subtitle">Interfaz profesional estilo SaaS con datos en tiempo real, mapas
+                    interactivos y análisis predictivo.</p>
+            </div>
+            <div class="preview-mockup reveal">
+                <div class="mockup-frame">
+                    <div class="mockup-bar">
+                        <div class="mockup-dot"></div>
+                        <div class="mockup-dot"></div>
+                        <div class="mockup-dot"></div>
+                    </div>
+                    <div class="mockup-content"
+                        style="background:linear-gradient(135deg,#0F1E0B,#1B5E20);display:flex;align-items:center;justify-content:center;">
+                        <div style="text-align:center;color:#fff;padding:40px;">
+                            <i class="fa-solid fa-seedling"
+                                style="font-size:48px;color:#4CAF50;margin-bottom:16px;"></i>
+                            <h3 style="font-size:24px;font-weight:800;margin-bottom:8px;">AgroLink Dashboard</h3>
+                            <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-bottom:24px;">Mapas interactivos
+                                • Sensores en vivo • Análisis predictivo</p>
+                            <a href="dashboard.html" class="btn btn-primary">Explorar demo <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label"><i class="fa-solid fa-tag"></i> Planes</div>
+                <h2 class="section-title">Planes para cada productor</h2>
+                <p class="section-subtitle">Desde pequeñas parcelas hasta grandes establecimientos, tenemos la solución
+                    ideal.</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Básico -->
+                <div class="pricing-card reveal reveal-delay-1">
+                    <div class="pricing-header">
+                        <h3>Básico</h3>
+                        <div class="pricing-price">Consultar</div>
+                        <p class="desc">Ideal para pequeños productores</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Hasta 200 hectáreas</li>
+                        <li><i class="fa-solid fa-check"></i> Datos climáticos básicos</li>
+                        <li><i class="fa-solid fa-check"></i> Registro de rendimientos</li>
+                        <li><i class="fa-solid fa-check"></i> Fechas de siembra</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Mapeo con drones</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Sensores IoT</li>
+                    </ul>
+                    <a href="auth.html#register" class="btn btn-outline">Comenzar</a>
+                </div>
+                <!-- Profesional -->
+                <div class="pricing-card popular reveal reveal-delay-2">
+                    <div class="pricing-popular-badge">Más elegido</div>
+                    <div class="pricing-header">
+                        <h3>Profesional</h3>
+                        <div class="pricing-price">A medida</div>
+                        <p class="desc">Para empresas en crecimiento</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Hasta 2,000 hectáreas</li>
+                        <li><i class="fa-solid fa-check"></i> Todo lo del Básico</li>
+                        <li><i class="fa-solid fa-check"></i> Mapeo satelital NDVI</li>
+                        <li><i class="fa-solid fa-check"></i> Detección de plagas</li>
+                        <li><i class="fa-solid fa-check"></i> Mapas de variabilidad</li>
+                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Vuelo con drones HD</li>
+                    </ul>
+                    <a href="auth.html#register" class="btn btn-primary">Solicitar cotización</a>
+                </div>
+                <!-- Enterprise -->
+                <div class="pricing-card reveal reveal-delay-3">
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <div class="pricing-price">Corporativo</div>
+                        <p class="desc">Tecnología total para grandes campos</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Hectáreas ilimitadas</li>
+                        <li><i class="fa-solid fa-check"></i> Todo lo del Profesional</li>
+                        <li><i class="fa-solid fa-check"></i> Drones HD + rutas auto</li>
+                        <li><i class="fa-solid fa-check"></i> Sensores IoT ilimitados</li>
+                        <li><i class="fa-solid fa-check"></i> API personalizada</li>
+                        <li><i class="fa-solid fa-check"></i> Soporte 24/7 en campo</li>
+                    </ul>
+                    <a href="auth.html#register" class="btn btn-outline">Contactar ventas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Empieza a transformar tu campo hoy</h2>
+                <p>Únete a más de 1,200 productores que ya optimizan su producción con AgroLink.</p>
+                <a href="auth.html#register" class="btn btn-primary btn-lg">Crear cuenta gratuita <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-brand">
+                        <span class="brand-icon"><i class="fa-solid fa-seedling"></i></span>
+                        AgroLink
+                    </div>
+                    <p>Plataforma de agricultura inteligente impulsada por datos. Conectamos tecnología y campo para
+                        maximizar tu producción.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Producto</h4>
+                    <a href="#features">Soluciones</a>
+                    <a href="#pricing">Planes</a>
+                    <a href="#">Integraciones</a>
+                    <a href="#">API</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Empresa</h4>
+                    <a href="#">Sobre nosotros</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Carreras</a>
+                    <a href="#">Contacto</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Soporte</h4>
+                    <a href="#">Centro de ayuda</a>
+                    <a href="#">Documentación</a>
+                    <a href="#">Status</a>
+                    <a href="#">Términos</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AgroLink Argentina. Todos los derechos reservados.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/landing.js"></script>
+</body>
+
+</html>
